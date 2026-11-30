@@ -62,7 +62,8 @@ body.picking #pins>*{pointer-events:none}
 body.picking #stage{cursor:crosshair}
 .pin:focus-visible{outline:3px solid var(--fg);outline-offset:2px}
 .pin.sel{width:38px;height:38px;margin:-19px 0 0 -19px;box-shadow:0 0 0 3px var(--fg),0 4px 14px rgba(0,0,0,.45)}
-.pin .n{position:absolute;right:-7px;top:-8px;min-width:17px;height:17px;border-radius:9px;background:var(--brass);color:var(--brass-ink);font:700 10px/17px var(--mono);text-align:center;padding:0 4px}
+.pin .n{position:absolute;right:-17px;top:-17px;min-width:21px;height:18px;border:2px solid var(--fg);border-radius:6px;background:#fff;color:#1f1f1f;font:700 10px/14px var(--mono);text-align:center;padding:0 3px}
+.pin .n::after{content:"";position:absolute;left:2px;top:100%;border:4px solid transparent;border-top-color:var(--fg);border-left-color:var(--fg);border-width:3px}
 .pin.edit{outline:2px dashed var(--fg);outline-offset:3px;cursor:grab}
 .pin .lb{display:none;position:absolute;left:36px;top:50%;transform:translateY(-50%);white-space:nowrap;background:var(--panel);color:var(--fg);
   border:1px solid var(--line);padding:3px 8px;font:500 12px var(--body);pointer-events:none}
@@ -81,8 +82,8 @@ body.picking #stage{cursor:crosshair}
 #caption.on{opacity:1}
 #caption h1{margin:0;font:800 clamp(28px,7vw,60px)/1 var(--display);letter-spacing:-.01em;text-wrap:balance;text-shadow:0 2px 24px var(--scene),0 0 3px var(--scene)}
 #caption p{margin:10px 0 0;font:500 clamp(15px,3.6vw,22px)/1.3 var(--body);max-width:30ch;text-shadow:0 1px 14px var(--scene),0 0 3px var(--scene)}
-#explode{position:fixed;left:max(16px,env(safe-area-inset-left,0px));bottom:calc(var(--dock) + 10px);display:flex;align-items:center;gap:8px;background:var(--panel);border:1px solid var(--line);padding:6px 10px;font:500 11px var(--mono);color:var(--muted)}
-#explode input{width:110px;accent-color:var(--brass)}
+#floors{position:fixed;left:max(16px,env(safe-area-inset-left,0px));bottom:calc(var(--dock) + 10px);max-width:calc(100vw - 32px)}
+#floors button{padding:10px 12px}
 #dock{position:fixed;left:0;right:0;bottom:0;display:flex;gap:8px;background:var(--panel);border-top:1px solid var(--line);
   padding:10px max(16px,env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));z-index:5}
 button.b{font:600 14px var(--body);padding:11px 14px;border:1px solid var(--line);background:var(--panel2);color:var(--fg);cursor:pointer;flex:1 1 0;min-width:0;white-space:nowrap}
@@ -124,7 +125,7 @@ a{color:var(--brass)}
 #toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(var(--dock) + 16px);background:var(--fg);color:var(--bg);padding:10px 16px;font:600 14px var(--body);opacity:0;pointer-events:none;transition:opacity .25s;z-index:9;max-width:90vw}
 #toast.on{opacity:1}
 #nogl{position:fixed;inset:0;display:none;place-items:center;padding:24px;text-align:center}
-body.touring #dock .b:not(#bTour),body.touring #explode,body.touring .tools{opacity:.35}
+body.touring #dock .b:not(#bTour),body.touring #floors,body.touring .tools{opacity:.35}
 @media (prefers-reduced-motion:reduce){#sheet,#caption,#toast{transition:none}}
 /* look taken from lespacemaker.com */
 :root:root:root{--bg:#f2f1ed;--panel:#fbfaf7;--panel2:#ecebe5;--fg:#1f1f1f;--muted:#5d5c58;--line:#c9c7bf;--brass:#17875a;--brass-ink:#ffffff;--scene:#f2f1ed;--grid:#d4d2ca;
@@ -132,8 +133,56 @@ body.touring #dock .b:not(#bTour),body.touring #explode,body.touring .tools{opac
 .brand{border:2px solid var(--fg);padding:5px 9px;background:var(--panel);letter-spacing:.08em}
 #caption h1{color:#3047d9}
 #dock{border-top:2px solid var(--fg)}
-body.closed #pins{opacity:0;visibility:hidden}
 #pins{transition:opacity .4s}
+/* replies, search wall, focused marker */
+.replies{margin:8px 0 0;padding-left:10px;border-left:3px solid var(--line)}
+.reply{padding:5px 0;font-size:14px}
+.reply b{font-size:13px;margin-right:6px}
+.reply.new{background:var(--panel2);outline:2px solid var(--brass);padding:5px 8px}
+.help{font:700 11px var(--mono);background:var(--brass);color:var(--brass-ink);padding:1px 6px;margin-right:6px;white-space:nowrap}
+.badge{display:inline-block;background:#c3283f;color:#fff;font:700 11px var(--mono);padding:2px 6px;margin-left:6px}
+#bNews{background:#c3283f;color:#fff;border-color:#c3283f;max-width:none;font-weight:700}
+.spot.focus{width:78px;height:78px;min-width:78px;margin:-39px 0 0 -39px;font-size:34px;line-height:70px;z-index:3;box-shadow:0 0 0 4px var(--fg),0 8px 24px rgba(0,0,0,.45)}
+.spot.sell.focus{width:auto;line-height:1;padding:0 12px}
+.spot .nm{position:absolute;left:50%;bottom:calc(100% + 10px);transform:translateX(-50%);white-space:nowrap;max-width:70vw;overflow:hidden;text-overflow:ellipsis;background:var(--panel);color:var(--fg);border:2px solid var(--fg);padding:5px 10px;font:700 16px/1.2 var(--body)}
+.plus{position:absolute;left:0;top:0;width:28px;height:28px;margin:-44px 0 0 -2px;padding:0;border-radius:50%;border:2px solid var(--bg);background:var(--fg);color:var(--bg);font:700 18px/22px var(--mono);pointer-events:auto;cursor:pointer;z-index:4}
+.plus.focus{margin:-14px 0 0 48px}
+#wall{position:fixed;inset:0;z-index:4;background:var(--bg);overflow:auto;padding:calc(12px + env(safe-area-inset-top,0px)) max(12px,env(safe-area-inset-right,0px)) calc(var(--dock) + 24px) max(12px,env(safe-area-inset-left,0px))}
+.wbar{display:flex;gap:8px;align-items:center;position:sticky;top:0;z-index:1;background:var(--bg);padding-bottom:10px}
+.wbar input{flex:1;min-width:0}
+.wbar h2{flex:1;margin:0}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;perspective:900px}
+.card{display:flex;flex-direction:column;text-align:left;padding:0;border:1px solid var(--line);background:var(--panel);color:var(--fg);cursor:pointer;min-width:0;font:14px var(--body)}
+.cards.rise .card{animation:rise .45s ease both}
+@keyframes rise{from{opacity:0;transform:translateY(40px) rotateX(-35deg)}to{opacity:1;transform:none}}
+.card .pic{aspect-ratio:1;width:100%;object-fit:cover;display:block;background:var(--panel2)}
+.card .txt{aspect-ratio:1;display:grid;place-items:center;text-align:center;padding:10px;background:var(--panel2);font:700 17px/1.25 var(--body);overflow:hidden;overflow-wrap:anywhere}
+.card .cap{padding:7px 9px;display:block;overflow-wrap:anywhere}
+.card .cap b{display:block}
+.card .cap small{display:block;color:var(--muted);font:500 11px var(--mono);margin-top:2px}
+.one{max-width:560px;margin:0 auto}
+.one>img{max-width:100%;max-height:60vh;display:block;margin:0 auto 10px}
+@media (prefers-reduced-motion:reduce){.cards.rise .card{animation:none}}
+/* categories, graph, photos */
+.switch{flex:none}
+.graph{width:100%;display:block;touch-action:pan-x pan-y}
+.gscroll{overflow:auto}
+.graph line{stroke:var(--line);stroke-width:1.5}
+.graph g{cursor:pointer}
+.graph circle{fill:var(--panel);stroke:var(--fg);stroke-width:2}
+.graph .q circle{fill:var(--fg)}
+.graph .cat circle{fill:var(--brass);stroke:var(--brass)}
+.graph .who circle{fill:#3f55f5;stroke:#3f55f5}
+.graph text{font:500 12px var(--body);fill:var(--fg);text-anchor:middle;paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round}
+.graph .who text,.graph .q text,.graph .cat text{font-weight:700}
+.graph g:focus-visible circle{stroke:var(--brass);stroke-width:5}
+.face{width:72px;height:72px;border-radius:50%;object-fit:cover;border:2px solid var(--fg);display:block;margin:6px 0}
+.spot .nm .face{width:64px;height:64px;margin:0 auto 4px}
+.pick{margin:0 0 6px}
+.pick input[type=file]{font:13px var(--body);max-width:100%}
+.good .pick{grid-column:1}
+.thumb{width:56px;height:56px;object-fit:cover;vertical-align:middle;margin-right:8px;border:1px solid var(--line)}
+.consent{display:flex;gap:8px;align-items:flex-start;font:400 13px var(--body);color:var(--fg);letter-spacing:0}
 </style>
 
 <div id="stage"></div>
@@ -142,13 +191,15 @@ body.closed #pins{opacity:0;visibility:hidden}
 <header class="top">
   <div class="brand">LESPACEMAKER<small id="sub"></small></div>
   <div class="tools">
+      <button class="chip" id="bNews" hidden></button>
+      <button class="chip" id="bFind"></button>
     <div class="seg" role="group" aria-label="Langue"><button id="lFr" aria-pressed="true">FR</button><button id="lEn" aria-pressed="false">EN</button></div>
     <button class="chip" id="me"></button>
     <button class="chip" id="bEdit" hidden></button>
   </div>
 </header>
 <div id="caption"><h1 id="capT"></h1><p id="capS"></p></div>
-<div id="explode"><span id="exL"></span><input id="ex" type="range" min="0" max="1" step="0.01" value="1" aria-labelledby="exL"></div>
+<div id="floors" class="seg" role="group"><button type="button" data-floor="out"></button><button type="button" data-floor="g"></button><button type="button" data-floor="f"></button><button type="button" data-floor="both"></button></div>
 <section id="sheet" aria-live="polite"></section>
 <nav id="dock">
   <button class="b" id="bTour"></button>
@@ -156,6 +207,7 @@ body.closed #pins{opacity:0;visibility:hidden}
   <button class="b main" id="bAdd"></button>
 </nav>
 <div id="pick" hidden><span id="pickT"></span><button class="tag btn" type="button" id="pickX" style="margin:0"></button></div>
+<section id="wall" hidden></section>
 <div id="toast" role="status"></div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
@@ -222,29 +274,48 @@ const PROJECTS=[
 ];
 const TAGS=['Code','Design','UX','Matériel','Céramique','Audio','Données','Ingénierie','Vidéo','Facilitation','Autre'];
 const TAGS_EN={Code:'Code',Design:'Design',UX:'UX','Matériel':'Hardware','Céramique':'Ceramics',Audio:'Audio','Données':'Data','Ingénierie':'Engineering','Vidéo':'Video',Facilitation:'Facilitation',Autre:'Other','Intégration':'Integration',Documentation:'Documentation'};
+// stall categories: stored name (French), English name, and word beginnings that mean the same
+const CATS=[
+ ['Nourriture','Food','nourriture aliment bouffe manger food eat snack confiture jam miel honey biscuit cookie chocolat pain bread epice spice sauce the tea cafe coffee'],
+ ['Cadeaux','Gifts','cadeau gift present etrenne'],
+ ['Bijoux','Jewellery','bijou jewel boucle earring collier necklace bague ring bracelet'],
+ ['Vêtements','Clothing','vetement habit linge cloth wear tuque hat foulard scarf mitaine mitten chandail sweater shirt bas sock'],
+ ['Art et impressions','Art and prints','art impression print affiche poster dessin drawing peinture paint carte card photo sticker autocollant'],
+ ['Poterie','Pottery','poterie pottery ceramique ceramic tasse mug bol bowl vase'],
+ ['Bois','Woodwork','bois wood planche board'],
+ ['Jouets','Toys','jouet toy jeu game casse puzzle peluche plush'],
+ ['Maison et déco','Home and decor','maison home deco chandelle bougie candle lampe lamp coussin cushion plante plant'],
+ ['Soins','Body care','soin care savon soap baume balm creme cream cosmetique']];
 const ALIAS={fr:['Rabot','Équerre','Burin','Gouge','Fraise','Maillet','Chignole','Étau','Truelle','Serre-joint','Gabarit','Lime'],
              en:['Plane','Square','Chisel','Gouge','Router','Mallet','Brace','Vise','Trowel','Clamp','Jig','File']};
 const UI={
- fr:{sub:'Hackathon · La Course aux Jouets',tour:'Visite guidée',stop:'Arrêter',list:'Projets et offres',add:'Ajouter',explode:'Étages',move:'Déplacer les pins',done:'Terminé',
+ fr:{sub:'Hackathon · La Course aux Jouets',tour:'Visite guidée',stop:'Arrêter',list:'Projets et offres',add:'Ajouter',floors:'Étages',floorN:{out:'Extérieur',g:'Sol',f:'Étage',both:'Les deux'},linked:n=>n+(n>1?' besoins et offres':' besoin ou offre'),
+  meT:'Moi',myLink:'Copier mon lien privé',myPosts:'Mes publications',noPosts:'Rien de publié pour l’instant.',profileSaved:'Profil enregistré.',photoLater:'La photo sera visible avec votre première publication.',tip:'C’est publié! Copiez votre lien privé pour retrouver vos publications sur un autre appareil.',linkT:'Mon lien privé',linkInfo:'Ouvrez-le sur un autre appareil pour retrouver vos publications. Il y remplace l’identité actuelle. Ne le partagez pas : il permet d’agir en votre nom.',linkMock:'Le lien privé existe seulement sur la page publique.',move:'Déplacer les pins',done:'Terminé',
   want:'Je cherche',offer:'Je propose',sell:'Je vends',stalls:'Stands',stallName:'Nom du stand ou votre nom',tableNo:'Numéro de table (facultatif)',goods:'Vos articles',goodName:'Article',goodLink:'Lien photos (facultatif)',addGood:'+ Ajouter un article',allLink:'Un lien pour tout le stand (facultatif)',about:'Description (facultatif)',photos:'Voir les photos',stallLink:'Voir le stand',table:'Table',edit:'Modifier',save:'Enregistrer',saved:'Modifié.',search:'Chercher',none2:'Aucun résultat.',needGood:'Ajoutez au moins un article ou une description.',badLink:'Ce lien n’est pas valide. Collez une adresse web complète.',member:'Membre',visitor:'Visiteur',name:'Votre nom',projects:'Projets',wants:'Besoins',offers:'Offres',
   qWant:'Quel outil ou quelle aide aimeriez-vous voir?',qOffer:'Quelle compétence ou quel outil pouvez-vous offrir?',skills:'Compétences',
   link:'Projet lié',none:'Aucun projet en particulier (boîte à suggestions)',contact:'Comment vous joindre (facultatif)',
   contactHint:'Visible par tout le monde sur cette page publique.',send:'Publier',thanks:'Merci! C’est sur la carte.',reach:'Me joindre',copy:'Copier',
-  empty:'Rien pour l’instant. Soyez la première personne!',local:'La liste partagée n’est pas encore branchée : vos entrées restent sur cet appareil.',myLink:'Copier mon lien privé',myLinkHint:'Pour retrouver vos entrées sur un autre appareil. Ne le partagez pas.',copied:'Lien copié',later:'Pas de connexion. On réessaiera.',refused:'Entrée refusée.',
+  empty:'Rien pour l’instant. Soyez la première personne!',local:'La liste partagée n’est pas encore branchée : vos entrées restent sur cet appareil.',myLinkHint:'Pour retrouver vos entrées sur un autre appareil. Ne le partagez pas.',copied:'Lien copié',later:'Pas de connexion. On réessaiera.',refused:'Entrée refusée.',
   another:'Autre nom',needT:'Recherché',links:'Liens',entries:'Besoins et offres liés',forThis:'Pour ce projet',where:'Où sur la carte? (facultatif)',place:'Placer sur la carte',replace:'Changer l’endroit',unplace:'Retirer',placed:'Placé :',tapMap:'Touchez la carte à l’endroit voulu',cancel:'Annuler',see:'Voir sur la carte',layer:'Niveau',lg:'Sol',lf:'Étage',lo:'Dehors',reset:'Remettre',
-  who:'Qui êtes-vous?',empty2:'Aucune entrée liée.',capEnd:['À vous de jouer','Dites ce que vous cherchez, ce que vous offrez.'],capIntro:['LESPACEMAKER','Hackathon · La Course aux Jouets'],capDoor:['Entrons par la porte principale','']},
- en:{sub:'Hackathon · La Course aux Jouets',tour:'Guided tour',stop:'Stop',list:'Projects and offers',add:'Add',explode:'Floors',move:'Move pins',done:'Done',
+  who:'Qui êtes-vous?',empty2:'Aucune entrée liée.',capEnd:['À vous de jouer','Dites ce que vous cherchez, ce que vous offrez.'],capIntro:['LESPACEMAKER','Hackathon · La Course aux Jouets'],capDoor:['Entrons par la porte principale',''],
+  helpBtn:'Je peux aider',helped:'Aide proposée',canHelp:'Peut aider',replyBtn:'Répondre',replies:'Réponses',replyHint:'Réponse publique : tout le monde peut la lire.',helpText:'Où vous trouver? (facultatif)',replyText:'Votre réponse',replyAs:'En tant que',news1:'1 nouvelle réponse',newsN:' nouvelles réponses',newsT:'Nouvelles réponses',newTag:'Nouveau',findAll:'Articles, personnes, projets…',project:'Projet',back:'Retour',open:'Ouvrir',wallEmpty:'Tapez un mot pour chercher, ou parcourez tout.',
+  cats:'Catégories (aidez les gens à vous trouver)',asWall:'Mur',asGraph:'Graphe',more:' autres : précisez la recherche',all:'Tout',itemPhoto:'Photo de l’article',facePhoto:'Photo de vous (facultatif)',faceHint:'Pour qu’on vous reconnaisse.',removePhoto:'Retirer la photo',consent:'Ces photos sont les miennes (pour une photo de personne : c’est moi) et peuvent être affichées publiquement.',needConsent:'Cochez la case sur les photos.',badPhoto:'Impossible de lire cette image.',noFetch:'Image du lien introuvable. Téléversez plutôt une photo.'},
+ en:{sub:'Hackathon · La Course aux Jouets',tour:'Guided tour',stop:'Stop',list:'Projects and offers',add:'Add',floors:'Floors',floorN:{out:'Outside',g:'Ground',f:'Upper',both:'Both'},linked:n=>n+(n>1?' needs and offers':' need or offer'),
+  meT:'Me',myLink:'Copy my private link',myPosts:'My posts',noPosts:'Nothing posted yet.',profileSaved:'Profile saved.',photoLater:'Your photo will show with your first post.',tip:'Posted! Copy your private link to get your posts back on another device.',linkT:'My private link',linkInfo:'Open it on another device to get your posts back. It replaces the identity there. Do not share it: it lets someone act as you.',linkMock:'The private link exists only on the public page.',move:'Move pins',done:'Done',
   want:'I need',offer:'I offer',sell:'I sell',stalls:'Stalls',stallName:'Stall name or your name',tableNo:'Table number (optional)',goods:'Your items',goodName:'Item',goodLink:'Photo link (optional)',addGood:'+ Add an item',allLink:'One link for the whole stall (optional)',about:'Description (optional)',photos:'See photos',stallLink:'Visit the stall page',table:'Table',edit:'Edit',save:'Save',saved:'Saved.',search:'Search',none2:'No results.',needGood:'Add at least one item or a description.',badLink:'That link is not valid. Paste a full web address.',member:'Member',visitor:'Visitor',name:'Your name',projects:'Projects',wants:'Needs',offers:'Offers',
   qWant:'What tool or help would you like to see?',qOffer:'What skill or tool can you offer?',skills:'Skills',
   link:'Linked project',none:'No particular project (suggestion box)',contact:'How to reach you (optional)',
   contactHint:'Visible to everyone on this public page.',send:'Post',thanks:'Thanks! It is on the map.',reach:'Get in touch',copy:'Copy',
-  empty:'Nothing yet. Be the first!',local:'The shared list is not connected yet: your entries stay on this device.',myLink:'Copy my private link',myLinkHint:'To find your entries on another device. Do not share it.',copied:'Link copied',later:'No connection. We will retry.',refused:'Entry refused.',
+  empty:'Nothing yet. Be the first!',local:'The shared list is not connected yet: your entries stay on this device.',myLinkHint:'To find your entries on another device. Do not share it.',copied:'Link copied',later:'No connection. We will retry.',refused:'Entry refused.',
   another:'Another name',needT:'Wanted',links:'Links',entries:'Linked needs and offers',forThis:'For this project',where:'Where on the map? (optional)',place:'Place on the map',replace:'Change the spot',unplace:'Remove',placed:'Placed:',tapMap:'Tap the map where you want it',cancel:'Cancel',see:'See on the map',layer:'Level',lg:'Ground',lf:'Upper',lo:'Outside',reset:'Reset',
-  who:'Who are you?',empty2:'No linked entries.',capEnd:['Your turn','Say what you need and what you can offer.'],capIntro:['LESPACEMAKER','Hackathon · La Course aux Jouets'],capDoor:['Let’s go in through the front door','']}
+  who:'Who are you?',empty2:'No linked entries.',capEnd:['Your turn','Say what you need and what you can offer.'],capIntro:['LESPACEMAKER','Hackathon · La Course aux Jouets'],capDoor:['Let’s go in through the front door',''],
+  helpBtn:'I can help',helped:'You offered to help',canHelp:'Can help',replyBtn:'Reply',replies:'Replies',replyHint:'Public reply: everyone can read it.',helpText:'Where to find you? (optional)',replyText:'Your reply',replyAs:'As',news1:'1 new reply',newsN:' new replies',newsT:'New replies',newTag:'New',findAll:'Items, people, projects…',project:'Project',back:'Back',open:'Open',wallEmpty:'Type a word to search, or browse everything.',
+  cats:'Categories (help people find you)',asWall:'Wall',asGraph:'Graph',more:' more: narrow your search',all:'All',itemPhoto:'Item photo',facePhoto:'Photo of you (optional)',faceHint:'So people can recognize you.',removePhoto:'Remove photo',consent:'These photos are mine (any photo of a person is of me) and may be shown publicly.',needConsent:'Tick the photo box.',badPhoto:'That image could not be read.',noFetch:'No image found at that link. Upload a photo instead.'}
 };
-let lang=(()=>{try{return localStorage.getItem('lsm_lang')||'fr'}catch(e){return 'fr'}})();
+// the saved value may be quoted (it is written as JSON), so look for the code itself
+let lang=(()=>{try{return /en/.test(localStorage.getItem('lsm_lang'))?'en':'fr'}catch(e){return 'fr'}})();
 const t=k=>UI[lang][k];
-const tagL=x=>lang==='en'?(TAGS_EN[x]||x):x;
+const tagL=x=>lang==='en'?(TAGS_EN[x]||(CATS.find(c=>c[0]===x)||[])[1]||x):x;
 const $=id=>document.getElementById(id);
 function el(tag,attrs,...kids){const e=document.createElement(tag);for(const k in(attrs||{})){const v=attrs[k];if(k==='class')e.className=v;else if(k.startsWith('on'))e.addEventListener(k.slice(2),v);else if(v!==false&&v!=null)e.setAttribute(k,v===true?'':v)}
   for(const c of kids.flat()){if(c==null||c===false)continue;e.append(c.nodeType?c:document.createTextNode(String(c)))}return e}
@@ -256,6 +327,7 @@ const pos={};            // project id -> {x,y,l}, defaults overridden by db
 PROJECTS.forEach(p=>pos[p.id]={x:p.x,y:p.y,l:p.l});
 let db=null,user=null,uid=null,canEdit=false,editMode=false,selected=null,view=null,tab='projects';
 let remote={};           // uid -> entry doc
+let replies=[],canReply=true,canPhoto=true;   // public replies: {id,entry,who,name,text,help,ts}
 let mine=store.get('lsm_me',{name:'',kind:'visitor',contact:'',items:[]});
 let local=store.get('lsm_local',{items:[]});
 const pById=id=>PROJECTS.find(p=>p.id===id);
@@ -269,6 +341,7 @@ const uv2=(x,y)=>[(30+(x-52)/1.048)/620,1-(213+(y-213)/1.035)/467];
 const FOOT={A:[[220,213],[555,213],[555,420],[220,420]],D:[[52,262],[130,243],[160,248],[220,232],[220,420],[52,420]],
  H:[[52,205],[550,30],[555,185],[220,213],[220,232],[160,248],[130,243],[52,262]],B2:[[220,213],[422,213],[422,420],[220,420]],A2:[[422,213],[555,213],[555,420],[422,420]]};
 let renderer,scene,camera,controls,gFloor,gGround,guide,gridMesh,ex=1;
+let floorMode='out',intro=false;   // out: closed building; g, f: that floor alone; both: floors apart
 const stage=$('stage');
 try{
   renderer=new THREE.WebGLRenderer({antialias:true});
@@ -360,14 +433,26 @@ function buildFacade(){
 }
 function setShell(e){const o=Math.max(0,Math.min(1,1-(e-.05)*2.2));
   SHELL.forEach(m=>{m.visible=o>0.01;m.traverse(c=>{[].concat(c.material).forEach(x=>{x.transparent=true;x.opacity=o;x.depthWrite=o>.95})})});
-  gFloor.children.forEach(c=>{if(!SHELL.includes(c))c.visible=e>.04});
-  document.body.classList.toggle('closed',e<.35)}
+  gFloor.children.forEach(c=>{if(!SHELL.includes(c))c.visible=e>.04})}
+// is a marker on this level showing? outdoor ones always are
+const shows=l=>l==='o'||floorMode==='both'||floorMode===l;
+// the upper floor alone sits over the building's own footprint
+function floorPos(){return floorOffset(floorMode==='f'?0:ex)}
+function paintFloors(){document.querySelectorAll('#floors button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.floor===floorMode)))}
+function floorView(mode){if(mode==='g'||mode==='f'){const k=viewK(),y=mode==='f'?6.5:0;return{p:new THREE.Vector3(36,y+82*k,40+56*k),t:new THREE.Vector3(36,y,40)}}
+  return{p:new THREE.Vector3(...homePos()),t:new THREE.Vector3(CX,6,CZ)}}
+// dur 0 changes at once, so that positions are right for a camera move that follows
+function setFloor(mode,dur,fly){stopOpening();floorMode=mode;paintFloors();const to=mode==='out'?0:1;
+  if(!dur||ex===to)setExplode(to);else{setExplode(ex);openTo(to,dur)}
+  if(fly&&camera){const v=floorView(mode);cancelAnim();flyTo(v.p,v.t,1.2)}}
+// switch floors only if the wanted level is hidden
+function reveal(l){if(intro)setFloor('g',0);if(!shows(l))setFloor(l,0)}
 // open or close the building smoothly
 let opening=0;
 function openTo(to,dur){cancelAnimationFrame(opening);const from=ex,t0=performance.now();
-  const step=now=>{const k=Math.max(0,Math.min(1,(now-t0)/(dur*1000)));setExplode(from+(to-from)*k);$('ex').value=ex;if(k<1)opening=requestAnimationFrame(step)};
+  const step=now=>{const k=Math.max(0,Math.min(1,(now-t0)/(dur*1000)));setExplode(from+(to-from)*k);if(k<1)opening=requestAnimationFrame(step)};
   opening=requestAnimationFrame(step)}
-function stopOpening(){cancelAnimationFrame(opening);clearTimeout(autoOpen)}
+function stopOpening(){cancelAnimationFrame(opening);clearTimeout(autoOpen);intro=false}
 let autoOpen=0;
 /* ------------------------------------------------------------------ surroundings, traced from an aerial view */
 // points are pixels of the aerial snapshot (2000 px wide); im() turns them into plan pixels using the building corners
@@ -505,13 +590,14 @@ function viewK(){return Math.max(1,.86*innerHeight/innerWidth)}
 function homePos(){const k=viewK();return[CX+10*k,6+74*k,CZ+120*k]}
 function floorOffset(e){return new THREE.Vector3(0,6.5+(GAP-6.5)*e,-DY*e)}
 function setExplode(e){
-  ex=e;if(!gFloor)return;const o=floorOffset(e);gFloor.position.copy(o);
+  ex=e;if(!gFloor)return;const o=floorMode==='f'?floorOffset(0):floorOffset(e);gFloor.position.copy(o);
+  gGround.visible=floorMode!=='f';gFloor.visible=floorMode!=='g';
   const pts=[];guide.userData.c.forEach(([x,y])=>{pts.push(x*S,T,y*S,x*S+o.x,o.y+T,y*S+o.z)});
-  guide.geometry.setAttribute('position',new THREE.Float32BufferAttribute(pts,3));guide.visible=e>0.02;setShell(e);
+  guide.geometry.setAttribute('position',new THREE.Float32BufferAttribute(pts,3));guide.visible=floorMode==='both'&&e>0.02;setShell(e);
 }
 function pinWorld(id){return worldOf(pos[id])}
 function worldOf(p){const v=new THREE.Vector3(p.x*S,0,p.y*S);
-  if(p.l==='g')v.y=T+1.4;else if(p.l==='o')v.y=1.6;else{const o=floorOffset(ex);v.y=o.y+T+1.4;v.z+=o.z}return v}
+  if(p.l==='g')v.y=T+1.4;else if(p.l==='o')v.y=1.6;else{const o=floorPos();v.y=o.y+T+1.4;v.z+=o.z}return v}
 
 /* ------------------------------------------------------------------ pins (DOM) */
 const pinsEl=$('pins'),pinEls={};
@@ -522,12 +608,12 @@ function renderPins(){
       b.addEventListener('click',()=>{if(dragMoved)return;if(!editMode)select(p.id,true);else select(p.id,false)})}
     b.style.setProperty('--pc',thColor(p));b.classList.toggle('sel',selected===p.id);b.classList.toggle('edit',editMode);
     const c=entriesFor(p.id).length;b.replaceChildren(...[String(i+1),el('span',{class:'lb'},p[lang].t),c?el('span',{class:'n'},String(c)):null].filter(Boolean));
-    b.setAttribute('aria-label',p[lang].t)})}
+    b.setAttribute('aria-label',p[lang].t+(c?' · '+t('linked')(c):''))})}
 const _v=new THREE.Vector3();
 function placePins(){
   const w=innerWidth,h=innerHeight;
   PROJECTS.forEach(p=>{const b=pinEls[p.id];if(!b)return;_v.copy(pinWorld(p.id)).project(camera);
-    const vis=_v.z<1&&Math.abs(_v.x)<1.1&&Math.abs(_v.y)<1.1;b.style.display=vis?'':'none';
+    const vis=shows(pos[p.id].l)&&_v.z<1&&Math.abs(_v.x)<1.1&&Math.abs(_v.y)<1.1;b.style.display=vis?'':'none';
     if(vis)b.style.transform=`translate(${((_v.x+1)/2*w).toFixed(1)}px,${((1-_v.y)/2*h).toFixed(1)}px)`})}
 /* dragging pins in edit mode */
 let drag=null,dragMoved=false;const ray=new THREE.Raycaster(),plane=new THREE.Plane(new THREE.Vector3(0,1,0),0),hit=new THREE.Vector3();
@@ -536,7 +622,7 @@ addEventListener('pointermove',ev=>{if(!drag)return;dragMoved=true;const p=pos[d
   const y=pinWorld(drag.id).y;plane.constant=-y;
   ray.setFromCamera(new THREE.Vector2(ev.clientX/innerWidth*2-1,-(ev.clientY/innerHeight*2-1)),camera);
   if(!ray.ray.intersectPlane(plane,hit))return;
-  const dz=p.l==='f'?floorOffset(ex).z:0;
+  const dz=p.l==='f'?floorPos().z:0;
   p.x=Math.max(30,Math.min(680,hit.x/S));p.y=Math.max(10,Math.min(700,(hit.z-dz)/S))});
 addEventListener('pointerup',()=>{if(!drag)return;const id=drag.id;drag=null;controls.enabled=!touring;if(dragMoved)savePin(id);setTimeout(()=>dragMoved=false,0)});
 /* ------------------------------------------------------------------ camera animation + tour */
@@ -555,7 +641,7 @@ const DOOR=new THREE.Vector3(562*S,1,386*S);
 function setCaption(a,b){$('capT').textContent=a||'';$('capS').textContent=b||'';$('caption').classList.toggle('on',!!a)}
 async function runTour(){
   if(touring){stopTour();return}
-  touring=true;const my=++tok;controls.enabled=false;document.body.classList.add('touring');closeSheet();stopOpening();setExplode(0);$('ex').value=0;
+  touring=true;const my=++tok;controls.enabled=false;document.body.classList.add('touring');closeSheet();setFloor('out',0);
   $('bTour').textContent=t('stop');
   const ok=r=>r&&my===tok;
   camera.position.set(CX+Math.sin(-.5)*118*viewK(),91*viewK(),CZ+Math.cos(-.5)*118*viewK());controls.target.set(CX,0,CZ);
@@ -564,7 +650,7 @@ async function runTour(){
   setCaption(...UI[lang].capDoor);
   if(!ok(await flyTo(DOOR.clone().add(new THREE.Vector3(22,7,0)),DOOR.clone().add(new THREE.Vector3(-30,3,0)),4)))return endTour();
   if(!ok(await sleep(900)))return endTour();
-  openTo(1,1.6);if(!ok(await sleep(1700)))return endTour();
+  setFloor('both',1.6);if(!ok(await sleep(1700)))return endTour();
   for(let th=0;th<THEMES.length;th++){
     const first=PROJECTS.find(p=>p.th===th);const f=focusFor(first.id);
     setCaption(THEMES[th][lang][0],THEMES[th][lang][1]);select(first.id,false);
@@ -577,7 +663,7 @@ async function runTour(){
   endTour();openAdd();
 }
 function stopTour(){tok++;cancelAnim();endTour()}
-function endTour(){if(ex<1)openTo(1,1);touring=false;controls.enabled=true;document.body.classList.remove('touring');$('bTour').textContent=t('tour');setCaption('')}
+function endTour(){if(floorMode==='out')setFloor('both',1);touring=false;controls.enabled=true;document.body.classList.remove('touring');$('bTour').textContent=t('tour');setCaption('')}
 stage.addEventListener('pointerdown',()=>{if(touring)stopTour()});
 
 /* ------------------------------------------------------------------ entries and identity */
@@ -593,14 +679,19 @@ function alias(){const a=ALIAS[lang];return a[Math.floor(Math.random()*a.length)
 const sheet=$('sheet');
 function closeSheet(){sheet.classList.remove('open');view=null;renderSpots()}
 function head(title,sub){return el('div',{class:'sh-head'},el('div',{},sub,el('h2',{},title)),el('button',{class:'x',type:'button','aria-label':'×',onclick:()=>{select(null);closeSheet()}},'×'))}
-function openSheet(v){if(ex<1&&!touring){stopOpening();openTo(1,.8)}view=v;renderSheet();renderSpots();sheet.classList.add('open')}
-function refresh(){renderPins();renderSpots();if(view)renderSheet()}
+function openSheet(v){if(v.k!=='entry'||v.id!==focusId)focusId=null;closeWall();if(intro&&!touring)setFloor('g',.8,true);view=v;renderSheet();renderSpots();sheet.classList.add('open')}
+function refresh(){renderPins();renderSpots();renderNews();rerender()}
+// redraw the open panel and wall without jumping back to the top
+function rerender(){if(view){const y=sheet.scrollTop;renderSheet();sheet.scrollTop=y}if(board)drawWall()}
 function renderSheet(){
   if(!view)return;sheet.replaceChildren();sheet.scrollTop=0;
   if(view.k==='project')return sheet.append(...projectView(view.id).flat());
   if(view.k==='add')return sheet.append(...addView().flat());
+  if(view.k==='me')return sheet.append(...meView().flat());
   if(view.k==='entry'){const e=allEntries().find(x=>x.id===view.id);
-    if(e)return sheet.append(...[head(t(e.type),''),entryRow(e)].flat())}
+    if(e)return sheet.append(...[head(t(e.type),''),entryRow(e,true)].flat())}
+  if(view.k==='news'){const ids=[...new Set(view.ids)],all=allEntries();
+    return sheet.append(...[head(t('newsT'),''),ids.map(i=>all.find(e=>e.id===i)).filter(Boolean).map(e=>entryRow(e,true))].flat())}
   sheet.append(...listView().flat())}
 function chipTh(p){return el('span',{class:'tag th',style:`--pc:${thColor(p)}`},THEMES[p.th][lang][0])}
 // only https links become tappable, and the card says which site they lead to
@@ -609,19 +700,87 @@ function webLink(u){let v=String(u||'').trim();if(!v)return '';if(/^http:\/\//i.
 function linkOut(u,label){const v=webLink(u);if(!v)return null;
   return el('a',{href:v,target:'_blank',rel:'noopener noreferrer nofollow',class:'tag'},label+' · '+new URL(v).hostname.replace(/^www\./,''))}
 const fold=v=>String(v||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
-function entryRow(e){
+function isMine(e){
   const mineRow=(e.uid==='local')||myIds.has(e.id);
+  return !!mineRow}
+/* ------------------------------------------------------------------ public replies */
+let seen=new Set(store.get('lsm_seen',[]));
+const openThreads=new Set(),replyDrafts={};   // kept across redraws, so a refresh does not wipe typing
+const repliesFor=id=>replies.filter(r=>r.entry===id).sort((a,b)=>a.ts-b.ts);
+// unread: someone else's reply on my entry, or later in a thread I answered
+function fresh(){const es=new Map(allEntries().map(e=>[e.id,e]));
+  return replies.filter(r=>{const e=es.get(r.entry);if(!e||myReply(r)||seen.has(r.id))return false;
+    return isMine(e)||replies.some(o=>o.entry===r.entry&&myReply(o)&&o.ts<r.ts)})}
+function markSeen(ids){let n=0;ids.forEach(i=>{if(!seen.has(i)){seen.add(i);n++}});if(n){store.set('lsm_seen',[...seen].slice(-1000));setTimeout(renderNews,0)}}
+function renderNews(){const n=fresh().length,b=$('bNews');b.hidden=!n;b.textContent=n===1?t('news1'):n+t('newsN')}
+function sendReply(e,help){const d=replyDrafts[e.id]||{},text=(d.text||'').trim().slice(0,280);
+  if(!text&&!help){toast(t('replyText'));return}
+  if(!mine.name)mine.name=alias();persistMine();
+  delete replyDrafts[e.id];openThreads.add(e.id);
+  addReply({id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),entry:e.id,text,help});rerender()}
+function thread(e,expanded){
+  if(!canReply)return null;
+  const rs=repliesFor(e.id),unread=new Set(fresh().filter(r=>r.entry===e.id).map(r=>r.id));
+  const isOpen=expanded||openThreads.has(e.id),d=replyDrafts[e.id],helped=rs.some(r=>r.help&&myReply(r));
+  const start=help=>{openThreads.add(e.id);replyDrafts[e.id]={text:(replyDrafts[e.id]||{}).text||'',help,form:true};rerender()};
+  const bar=el('div',{class:'row'},
+    e.type==='want'&&!isMine(e)?el('button',{class:'tag btn',type:'button',disabled:helped,onclick:()=>start(true)},helped?'✓ '+t('helped'):t('helpBtn')):null,
+    el('button',{class:'tag btn',type:'button',onclick:()=>start(false)},t('replyBtn')),
+    rs.length&&!expanded?el('button',{class:'tag btn',type:'button','aria-expanded':String(isOpen),onclick:()=>{openThreads.has(e.id)?openThreads.delete(e.id):openThreads.add(e.id);rerender()}},t('replies')+' ('+rs.length+')',unread.size?el('span',{class:'badge'},t('newTag')):null):null);
+  if(!isOpen)return bar;
+  const list=rs.length?el('div',{class:'replies'},rs.map(r=>el('div',{class:'reply'+(unread.has(r.id)?' new':'')},
+    r.help?el('span',{class:'help'},t('canHelp')):null,el('b',{},r.name),r.text,
+    myReply(r)?el('button',{class:'tag btn',type:'button','aria-label':'×',style:'margin:0 0 0 8px',onclick:()=>delReply(r.id)},'×'):null))):null;
+  markSeen([...unread]);
+  let form=null;
+  if(d&&d.form){const i=el('input',{type:'text',maxlength:'280','data-reply':e.id,placeholder:d.help?t('helpText'):t('replyText'),'aria-label':t('replyText'),oninput:ev=>{d.text=ev.target.value},onkeydown:ev=>{if(ev.key==='Enter')sendReply(e,d.help)}});i.value=d.text;
+    form=el('div',{},i,el('div',{class:'hint'},t('replyAs')+' '+(mine.name||'—')+'. '+t('replyHint')),el('div',{class:'row'},
+      el('button',{class:'b main',type:'button',onclick:()=>sendReply(e,d.help)},d.help?t('helpBtn'):t('replyBtn')),
+      el('button',{class:'tag btn',type:'button',onclick:()=>{delete replyDrafts[e.id];rerender()}},t('cancel'))))}
+  return el('div',{},bar,list,form)}
+const newPhotoId=()=>'p'+Date.now().toString(36)+Math.random().toString(36).slice(2,8);
+const photoCache=new Map(),waiting=[];let loading=0;
+// a few downloads at a time; a failure is forgotten so it can be tried again
+function getPhoto(id){if(!photoCache.has(id))photoCache.set(id,new Promise(res=>{waiting.push([id,res]);nextPhoto()}));return photoCache.get(id)}
+function nextPhoto(){while(loading<4&&waiting.length){const [id,res]=waiting.shift();loading++;
+  loadPhoto(id).catch(()=>null).then(d=>{loading--;if(!d)photoCache.delete(id);res(d);nextPhoto()})}}
+// an <img> for an uploaded photo; falls back to a direct image link, then to "gone"
+function photoImg(id,url,attrs,gone){const i=el('img',{...attrs,alt:attrs.alt||'',referrerpolicy:'no-referrer'});
+  i.onerror=()=>gone?gone(i):i.remove();
+  const direct=()=>url?i.src=url:i.onerror();
+  if(id)getPhoto(id).then(d=>d?i.src=d:direct());else direct();return i}
+// shrink on the phone before upload; redrawing also drops location and other file data
+function shrink(file){return new Promise((res,rej)=>{const url=URL.createObjectURL(file),img=new Image();
+  img.onload=()=>{URL.revokeObjectURL(url);let side=900,q=.75,out='';
+    for(let n=0;n<5;n++){const k=Math.min(1,side/Math.max(img.width,img.height)),c=document.createElement('canvas');
+      c.width=Math.max(1,Math.round(img.width*k));c.height=Math.max(1,Math.round(img.height*k));
+      const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);g.drawImage(img,0,0,c.width,c.height);
+      out=c.toDataURL('image/jpeg',q);if(out.length<180000)break;side*=.8;q-=.07}
+    res(out)};
+  img.onerror=()=>{URL.revokeObjectURL(url);rej()};img.src=url})}
+// file chooser for one photo; obj keeps {p: saved id, data: new picture not yet sent}
+function photoPick(obj,key,label){
+  const box=el('div',{class:'pick'});
+  const draw=()=>{const has=obj[key+'Data']||obj[key];
+    box.replaceChildren(el('label',{},label),has?el('div',{},obj[key+'Data']?el('img',{class:'thumb',src:obj[key+'Data'],alt:''}):photoImg(obj[key],'',{class:'thumb'}),
+      el('button',{class:'tag btn',type:'button',onclick:()=>{delete obj[key];delete obj[key+'Data'];draw()}},t('removePhoto'))):
+      el('input',{type:'file',accept:'image/*','aria-label':label,onchange:ev=>{const f=ev.target.files[0];if(f)shrink(f).then(d=>{obj[key+'Data']=d;draw()},()=>toast(t('badPhoto')))}}))};
+  draw();return box}
+function entryRow(e,expanded){
+  const mineRow=isMine(e);
   const reach=el('div',{});
   return el('div',{class:'entry'},
     el('div',{class:'who'},e.name,el('span',{},t(e.type)+(e.table?' · '+t('table')+' '+e.table:'')+' · '+(e.kind==='member'?t('member'):t('visitor')))),
-    e.goods&&e.goods.length?el('ul',{class:'goods'},e.goods.map(g=>el('li',{},el('span',{},g.n),linkOut(g.u,t('photos'))))):null,
+    e.face?photoImg(e.face,'',{class:'face',alt:e.name}):null,
+    e.goods&&e.goods.length?el('ul',{class:'goods'},e.goods.map(g=>el('li',{},el('span',{},g.p?photoImg(g.p,'',{class:'thumb',alt:g.n}):null,g.n),linkOut(g.u,t('photos'))))):null,
     e.text?el('p',{},e.text):null,
     e.link?el('div',{},linkOut(e.link,t('stallLink'))):null,
     el('div',{},(e.tags||[]).map(g=>el('span',{class:'tag'},tagL(g))),e.project&&pById(e.project)?el('span',{class:'tag btn',onclick:()=>select(e.project,true)},pById(e.project)[lang].t):null),
     e.contact?el('div',{class:'row'},el('button',{class:'tag btn',type:'button',onclick:()=>{reach.replaceChildren(el('span',{class:'tag'},e.contact),el('button',{class:'tag btn',type:'button',onclick:ev=>{navigator.clipboard?.writeText(e.contact).then(()=>toast('✓'),()=>{});ev.target.textContent='✓'}},t('copy')))}},t('reach')),reach):null,
-    e.at?el('button',{class:'tag btn',type:'button',onclick:()=>flyToSpot(e.at)},t('see')):null,
+    e.at?el('button',{class:'tag btn',type:'button',onclick:()=>seeOnMap(e)},t('see')):null,
     mineRow?el('button',{class:'tag btn',type:'button',onclick:()=>openEdit(e)},t('edit')):null,
-    mineRow?el('button',{class:'tag btn',type:'button','aria-label':'×',onclick:()=>delItem(e.id)},'×'):null)}
+    mineRow?el('button',{class:'tag btn',type:'button','aria-label':'×',onclick:()=>delItem(e.id)},'×'):null,
+    thread(e,expanded===true))}
 function projectView(id){
   const p=pById(id),ents=entriesFor(id);
   const out=[head(p[lang].t,chipTh(p)),el('p',{},p[lang].d)];
@@ -632,8 +791,8 @@ function projectView(id){
   if(editMode){const cur=pos[id].l;out.push(el('h3',{},t('layer')),el('div',{class:'row'},
     ['g','f','o'].map(l=>el('button',{class:'tag btn',type:'button','aria-pressed':String(cur===l),onclick:()=>{pos[id].l=l;savePin(id);renderSheet()}},t('l'+l))),
     el('button',{class:'tag btn',type:'button',onclick:()=>resetPin(id)},t('reset'))))}
-  out.push(el('h3',{},t('entries')));
-  out.push(ents.length?ents.map(entryRow):el('p',{class:'hint'},t('empty2')));
+  out.push(el('h3',{},ents.length?t('linked')(ents.length):t('entries')));
+  out.push(ents.length?ents.map(e=>entryRow(e)):el('p',{class:'hint'},t('empty2')));
   return out}
 function listView(){
   const tabs=el('div',{class:'tabs'},['projects','sell','want','offer'].map(k=>el('button',{class:'tag btn',type:'button','aria-pressed':String(tab===k),onclick:()=>{tab=k;renderSheet()}},k==='projects'?t('projects'):k==='sell'?t('stalls'):k==='want'?t('wants'):t('offers'))));
@@ -641,7 +800,7 @@ function listView(){
   if(tab==='projects'){out.push(el('ul',{class:'plist'},PROJECTS.map((p,i)=>el('li',{},el('button',{type:'button',onclick:()=>select(p.id,true)},el('span',{class:'dot',style:`--pc:${thColor(p)}`}),(i+1)+'. '+p[lang].t)))))}
   else{const es=allEntries().filter(e=>e.type===tab),box=el('div',{});
     const fill=()=>{const q=fold(query),hit=es.filter(e=>!q||fold([e.name,e.text,e.table,...(e.goods||[]).map(g=>g.n),...(e.tags||[]).map(tagL)].join(' ')).includes(q));
-      box.replaceChildren(...(hit.length?hit.map(entryRow):[el('p',{class:'hint'},es.length?t('none2'):t('empty'))]))};
+      box.replaceChildren(...(hit.length?hit.map(e=>entryRow(e)):[el('p',{class:'hint'},es.length?t('none2'):t('empty'))]))};
     const find=el('input',{type:'text',id:'fSearch',placeholder:t('search'),'aria-label':t('search'),oninput:ev=>{query=ev.target.value;fill()}});find.value=query;
     fill();out.push(find,box)}
   return out}
@@ -649,15 +808,17 @@ let query='';
 const blank=type=>({type,project:'',tags:[],text:'',at:null,goods:[{n:'',u:''}],table:'',link:'',editing:null});
 let draft=blank('want');
 function openEdit(e){selected&&select(null);mine.name=e.name;mine.contact=e.contact||'';mine.kind=e.kind;
-  draft={...blank(e.type),project:e.project||'',tags:[...(e.tags||[])],text:e.text||'',at:e.at||null,table:e.table||'',link:e.link||'',editing:e.id,ts:e.ts,
+  draft={...blank(e.type),project:e.project||'',tags:[...(e.tags||[])],text:e.text||'',at:e.at||null,table:e.table||'',link:e.link||'',editing:e.id,ts:e.ts,face:e.face||'',
     goods:e.goods&&e.goods.length?e.goods.map(g=>({...g})):[{n:'',u:''}]};openSheet({k:'add'})}
 function goodsFields(){
   const input=(g,k,label,max)=>{const i=el('input',{type:'text',maxlength:max,placeholder:label,'aria-label':label,oninput:ev=>{g[k]=ev.target.value}});i.value=g[k];return i};
   return[el('label',{},t('goods')),
     draft.goods.map((g,i)=>el('div',{class:'good'},input(g,'n',t('goodName'),'60'),input(g,'u',t('goodLink'),'300'),
-      draft.goods.length>1?el('button',{class:'x',type:'button','aria-label':'×',onclick:()=>{syncDraft();draft.goods.splice(i,1);renderSheet()}},'×'):null)),
+      draft.goods.length>1?el('button',{class:'x',type:'button','aria-label':'×',onclick:()=>{syncDraft();draft.goods.splice(i,1);renderSheet()}},'×'):null,
+      canPhoto?photoPick(g,'p',t('itemPhoto')):null)),
     draft.goods.length<8?el('button',{class:'tag btn',type:'button',onclick:()=>{syncDraft();draft.goods.push({n:'',u:''});const y=sheet.scrollTop;renderSheet();sheet.scrollTop=y}},t('addGood')):null]}
-function openAdd(type,project){selected&&select(null);draft=blank(type||'want');draft.project=project||'';if(!mine.name)mine.name=alias();openSheet({k:'add'})}
+function openAdd(type,project){selected&&select(null);draft=blank(type||'want');draft.project=project||'';
+  draft.face=myFace();if(mine.faceData){draft.faceData=mine.faceData;draft.consent=!!mine.consent}if(!mine.name)mine.name=alias();openSheet({k:'add'})}
 function addView(){
   const out=[head(draft.editing?t('edit'):t('add'),'')],selling=draft.type==='sell';
   const typeSeg=el('div',{class:'seg'},['want','offer','sell'].map(k=>el('button',{type:'button','aria-pressed':String(draft.type===k),onclick:()=>{syncDraft();draft.type=k;renderSheet()}},t(k))));
@@ -669,7 +830,8 @@ function addView(){
   out.push(el('label',{},t('skills')),el('div',{id:'fTags'},TAGS.map(g=>el('button',{type:'button',class:'tag btn','aria-pressed':String(draft.tags.includes(g)),onclick:ev=>{const b=ev.currentTarget;const on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',String(on));draft.tags=on?[...draft.tags,g]:draft.tags.filter(x=>x!==g)}},tagL(g)))));
   const sel=el('select',{id:'fProj'},el('option',{value:''},t('none')),PROJECTS.map(p=>el('option',{value:p.id},p[lang].t)));sel.value=draft.project;
   out.push(el('label',{for:'fProj'},t('link')),sel);
-  if(selling)out.length=mark;            // stalls need neither skills nor a linked project
+  if(selling){out.length=mark;            // stalls need categories instead of skills and a linked project
+    out.push(el('label',{},t('cats')),el('div',{id:'fCats'},CATS.map(c=>el('button',{type:'button',class:'tag btn','aria-pressed':String(draft.tags.includes(c[0])),onclick:ev=>{const b=ev.currentTarget;const on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',String(on));draft.tags=on?[...draft.tags,c[0]]:draft.tags.filter(x=>x!==c[0])}},tagL(c[0])))))}
   out.push(el('label',{},t('where')),draft.at?el('p',{},t('placed')+' '+t('l'+draft.at.l)):'',el('div',{class:'row'},
     el('button',{class:'b',type:'button',onclick:startPick},draft.at?t('replace'):t('place')),
     draft.at?el('button',{class:'tag btn',type:'button',onclick:()=>{syncDraft();draft.at=null;refresh()}},t('unplace')):null));
@@ -678,6 +840,8 @@ function addView(){
     el('button',{class:'tag btn',type:'button',onclick:()=>{$('fName').value=alias()}},t('another'))));
   out.push(el('div',{class:'seg',style:'margin-top:8px'},['member','visitor'].map(k=>el('button',{type:'button','aria-pressed':String(mine.kind===k),onclick:ev=>{mine.kind=k;[...ev.currentTarget.parentNode.children].forEach(b=>b.setAttribute('aria-pressed',String(b===ev.currentTarget)))}},t(k)))));
   out.push(el('label',{for:'fContact'},t('contact')),el('input',{type:'text',id:'fContact',maxlength:'120',value:mine.contact||''}),el('div',{class:'hint'},t('contactHint')));
+  if(canPhoto){const ok=el('input',{type:'checkbox',id:'fConsent',onchange:ev=>{draft.consent=ev.target.checked}});ok.checked=!!draft.consent;
+    out.push(photoPick(draft,'face',t('facePhoto')),el('div',{class:'hint'},t('faceHint')),el('label',{class:'consent'},ok,t('consent')))}
   if(!API)out.push(el('div',{class:'notice'},t('local')));
   else out.push(el('div',{class:'row'},el('button',{class:'tag btn',type:'button',onclick:copyLink},t('myLink'))),el('div',{class:'hint'},t('myLinkHint')));
   out.push(el('div',{class:'row'},el('button',{class:'b main',type:'button',onclick:submit},draft.editing?t('save'):t('send'))));
@@ -685,84 +849,236 @@ function addView(){
 function syncDraft(){const n=$('fName');if(n){mine.name=n.value;mine.contact=$('fContact').value}const a=$('fText');if(a)draft.text=a.value;const s=$('fProj');if(s)draft.project=s.value;const tb=$('fTable');if(tb){draft.table=tb.value;draft.link=$('fLink').value}}
 function submit(){
   syncDraft();const text=draft.text.trim(),selling=draft.type==='sell';let goods=[],link='';
-  if(selling){goods=draft.goods.map(g=>({n:g.n.trim().slice(0,60),u:webLink(g.u)})).filter(g=>g.n||g.u!=='');link=webLink(draft.link);
+  if(selling){goods=draft.goods.map(g=>({n:g.n.trim().slice(0,60),u:webLink(g.u),p:g.p||'',pData:g.pData||''})).filter(g=>g.n||g.u!==''||g.pData);link=webLink(draft.link);
     if(link===null||goods.some(g=>g.u===null)){toast(t('badLink'));return}
     if(goods.some(g=>!g.n)||(!goods.length&&!text)){toast(t('needGood'));return}}
   else if(!text){$('fText').focus();return}
   mine.name=($('fName').value.trim()||alias()).slice(0,40);mine.contact=$('fContact').value.trim();
-  const editing=draft.editing;
-  const it={id:editing||Date.now().toString(36)+Math.random().toString(36).slice(2,6),type:draft.type,text:text.slice(0,400),tags:selling?[]:draft.tags,project:selling?'':draft.project||'',at:draft.at,ts:editing?draft.ts:Date.now(),
+  if((draft.faceData||goods.some(g=>g.pData))&&!draft.consent){toast(t('needConsent'));return}
+  const editing=draft.editing,before=editing&&allEntries().find(x=>x.id===editing);
+  // photos are queued ahead of the entry that shows them
+  const put=data=>{const id=newPhotoId();addPhoto(id,data);photoCache.set(id,Promise.resolve(data));return id};
+  const face=draft.faceData?put(draft.faceData):draft.face||'';
+  if(draft.faceData){mine.consent=true}delete mine.faceData;
+  goods=goods.map(g=>{let p=g.p;
+    if(g.pData)p=put(g.pData);
+    // a new or changed link is copied; an uploaded photo is kept
+    else if(g.u&&canPhoto){const old=p&&before&&(before.goods||[]).find(o=>o.p===p);
+      if(!p||(old&&old.u!==g.u)){p=newPhotoId();importPhoto(p,g.u)}}
+    return p?{n:g.n,u:g.u,p}:{n:g.n,u:g.u}});
+  const it={id:editing||Date.now().toString(36)+Math.random().toString(36).slice(2,6),type:draft.type,text:text.slice(0,400),tags:draft.tags.filter(x=>CATS.some(c=>c[0]===x)===selling),face,project:selling?'':draft.project||'',at:draft.at,ts:editing?draft.ts:Date.now(),
     goods,table:selling?draft.table.trim().slice(0,8):'',link};
   editing?updateItem(it):addItem(it);const project=it.project;draft=blank(it.type);
   toast(editing?t('saved'):t('thanks'));query='';updateMe();tab=draft.type;view={k:'list'};renderPins();renderSpots();renderSheet();
-  if(project)select(project,true)}
+  if(project)select(project,true);
+  // after the first post, point to the private link
+  if(!editing&&!store.get('lsm_tip',false)){store.set('lsm_tip',true);openMe(true)}}
 function updateMe(){$('me').textContent=(mine.name||'—')+' · '+(mine.kind==='member'?t('member'):t('visitor'));$('me').title=t('who')}
-$('me').onclick=()=>openAdd(draft.type);
+$('me').onclick=()=>{if(touring)stopTour();openMe()};
+/* ------------------------------------------------------------------ the Me screen: profile, photo, private link, posts */
+let profile=null;
+const myPosts=()=>allEntries().filter(isMine);
+const myFace=()=>(myPosts().find(e=>e.face)||{}).face||'';
+function openMe(tip){if(selected)select(null);if(!mine.name)mine.name=alias();
+  profile={name:mine.name,kind:mine.kind,contact:mine.contact||'',face:myFace(),faceData:mine.faceData||'',consent:!!(mine.faceData&&mine.consent),tip:!!tip};openSheet({k:'me'})}
+function meView(){const f=profile,posts=myPosts();
+  const field=(id,k,label,max)=>{const i=el('input',{type:'text',id,maxlength:max,oninput:ev=>{f[k]=ev.target.value}});i.value=f[k];return[el('label',{for:id},label),i]};
+  const link=[el('h3',{},t('linkT')),el('p',{class:'hint'},t('linkInfo')),el('div',{class:'row'},el('button',{class:'b'+(f.tip?' main':''),type:'button',id:'bLink',onclick:copyLink},t('myLink')))];
+  const out=[head(t('meT'),'')];
+  if(f.tip)out.push(el('div',{class:'notice'},t('tip')),...link);
+  out.push(...field('mName','name',t('name'),'40'),
+    el('div',{class:'row'},el('button',{class:'tag btn',type:'button',onclick:()=>{f.name=alias();rerender()}},t('another'))),
+    el('div',{class:'seg'},['member','visitor'].map(k=>el('button',{type:'button','aria-pressed':String(f.kind===k),onclick:()=>{f.kind=k;rerender()}},t(k)))),
+    ...field('mContact','contact',t('contact'),'120'),el('div',{class:'hint'},t('contactHint')));
+  if(canPhoto){const ok=el('input',{type:'checkbox',id:'mConsent',onchange:ev=>{f.consent=ev.target.checked}});ok.checked=f.consent;
+    out.push(photoPick(f,'face',t('facePhoto')),el('div',{class:'hint'},t(posts.length?'faceHint':'photoLater')),el('label',{class:'consent'},ok,t('consent')))}
+  out.push(el('div',{class:'row'},el('button',{class:'b main',type:'button',id:'bSaveMe',onclick:saveMe},t('save'))));
+  if(!f.tip)out.push(...link);
+  out.push(el('h3',{},t('myPosts')),posts.length?posts.map(e=>entryRow(e)):el('p',{class:'hint'},t('noPosts')));
+  return out}
+// saving applies the name, contact and photo to everything already posted
+function saveMe(){const f=profile;if(f.faceData&&!f.consent){toast(t('needConsent'));return}
+  mine.name=(f.name.trim()||alias()).slice(0,40);mine.contact=f.contact.trim();mine.kind=f.kind;mine.consent=f.consent;
+  const posts=myPosts();let face=f.face||'';
+  if(f.faceData){if(posts.length){face=newPhotoId();addPhoto(face,f.faceData);photoCache.set(face,Promise.resolve(f.faceData));delete mine.faceData}
+    else mine.faceData=f.faceData}
+  else delete mine.faceData;
+  persistMine();
+  posts.forEach(e=>{const {name,kind,contact,uid,...item}=e;
+    if(name!==mine.name||kind!==mine.kind||(contact||'')!==mine.contact||(e.face||'')!==face)updateItem({...item,face})});
+  toast(t('profileSaved'));updateMe();openMe();renderPins();renderSpots()}
 
 function select(id,fly){
   selected=id;renderPins();
   if(!id)return;
+  if(!touring)reveal(pos[id].l);
   openSheet({k:'project',id});
   if(fly&&camera&&!touring){const f=focusFor(id);cancelAnim();flyTo(f.p,f.t,1.4)}}
 function toast(m){const e=$('toast');e.textContent=m;e.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>e.classList.remove('on'),2600)}
 
 /* ------------------------------------------------------------------ wants and offers placed on the map */
-const spotEls=new Map();let picking=false,downAt=null;
+const spotEls=new Map();let picking=false,downAt=null,focusId=null;
+const isImage=u=>/^https:\/\/[^?#]+\.(jpe?g|png|gif|webp)([?#]|$)/i.test(u||'');
 function renderSpots(){
   const adding=view&&view.k==='add';const list=allEntries().filter(e=>e.at&&!(adding&&e.id===draft.editing));if(adding&&draft.at)list.push({id:'draft',type:draft.type,at:draft.at,table:draft.table,text:''});
-  spotEls.forEach(v=>v.b.remove());spotEls.clear();
+  spotEls.forEach(v=>{v.b.remove();v.plus&&v.plus.remove()});spotEls.clear();
   list.forEach(e=>{const b=el('button',{class:'spot '+e.type+(e.id==='draft'?' draft':''),type:'button','aria-label':t(e.type)+' '+(e.text||''),
-    onclick:()=>{if(e.id==='draft')return;if(touring)stopTour();select(null);openSheet({k:'entry',id:e.id})}},el('span',{},e.type==='want'?'?':e.type==='offer'?'+':String(e.table||'$').slice(0,4)));
-    pinsEl.append(b);spotEls.set(e.id,{b,at:e.at})})}
+    onclick:()=>{if(e.id==='draft')return;if(touring)stopTour();select(null);focusId=e.id;openSheet({k:'entry',id:e.id})}},el('span',{},e.type==='want'?'?':e.type==='offer'?'+':String(e.table||'$').slice(0,4)));
+    const big=e.id===focusId;if(big){b.classList.add('focus');b.append(el('span',{class:'nm'},e.face?photoImg(e.face,'',{class:'face'}):null,e.name))}
+    // a stall with pictures gets a "+" that opens its wall
+    const plus=e.type==='sell'&&(e.goods||[]).some(g=>g.p||isImage(g.u))?el('button',{class:'plus'+(big?' focus':''),type:'button','aria-label':t('photos')+' · '+e.name,onclick:()=>{if(touring)stopTour();openWall(e.id)}},'+'):null;
+    pinsEl.append(b);if(plus)pinsEl.append(plus);spotEls.set(e.id,{b,plus,at:e.at})})}
 function placeSpots(){const w=innerWidth,h=innerHeight;
   spotEls.forEach(v=>{_v.copy(worldOf(v.at)).project(camera);
-    const vis=_v.z<1&&Math.abs(_v.x)<1.1&&Math.abs(_v.y)<1.1;v.b.style.display=vis?'':'none';
-    if(vis)v.b.style.transform=`translate(${((_v.x+1)/2*w).toFixed(1)}px,${((1-_v.y)/2*h).toFixed(1)}px)`})}
+    const vis=shows(v.at.l)&&_v.z<1&&Math.abs(_v.x)<1.1&&Math.abs(_v.y)<1.1;
+    [v.b,v.plus].forEach(b=>{if(!b)return;b.style.display=vis?'':'none';
+      if(vis)b.style.transform=`translate(${((_v.x+1)/2*w).toFixed(1)}px,${((1-_v.y)/2*h).toFixed(1)}px)`})})}
+// from a card: open the building if needed, enlarge that marker with its name, and fly there
+function seeOnMap(e){if(touring)stopTour();closeWall();reveal(e.at.l);focusId=e.id;renderSpots();flyToSpot(e.at)}
 function flyToSpot(at){if(!camera)return;const w=worldOf(at);cancelAnim();flyTo(w.clone().add(new THREE.Vector3(0,16,26)),w,1.4);if(innerWidth<900)closeSheet()}
-function startPick(){if(!renderer)return;syncDraft();if(touring)stopTour();picking=true;closeSheet();
+function startPick(){if(!renderer)return;syncDraft();if(touring)stopTour();if(floorMode==='out')setFloor('g',.8,true);picking=true;closeSheet();
   document.body.classList.add('picking');$('pickT').textContent=t('tapMap');$('pickX').textContent=t('cancel');$('pick').hidden=false}
 function endPick(){picking=false;document.body.classList.remove('picking');$('pick').hidden=true;openSheet({k:'add'})}
 // the spot under a tap: first floor surface hit by the ray (upper floor, ground floor or garden)
 function spotAt(cx,cy){
   ray.setFromCamera(new THREE.Vector2(cx/innerWidth*2-1,-(cy/innerHeight*2-1)),camera);scene.updateMatrixWorld();
-  for(const h of ray.intersectObjects(scene.children,true)){if(!h.object.isMesh)continue;
+  const seen=o=>{for(;o;o=o.parent)if(!o.visible)return false;return true};
+  for(const h of ray.intersectObjects(scene.children,true)){if(!h.object.isMesh||!seen(h.object))continue;
     let o=h.object;while(o.parent!==scene)o=o.parent;
-    const l=o===gFloor?'f':o===gGround?'g':'o',dz=l==='f'?floorOffset(ex).z:0;
+    const l=o===gFloor?'f':o===gGround?'g':'o',dz=l==='f'?floorPos().z:0;
     const c=v=>Math.round(Math.max(0,Math.min(800,v)));return{x:c(h.point.x/S),y:c((h.point.z-dz)/S),l}}
   return null}
 // a tap places the spot; a drag still turns the view
 stage.addEventListener('pointerdown',ev=>{downAt=ev.isPrimary?{x:ev.clientX,y:ev.clientY}:null});
 stage.addEventListener('pointerup',ev=>{if(!picking||!downAt||Math.hypot(ev.clientX-downAt.x,ev.clientY-downAt.y)>8)return;
   const at=spotAt(ev.clientX,ev.clientY);if(!at)return;draft.at=at;endPick()},true);
+// a tap on empty map puts an enlarged marker back to its normal size
+stage.addEventListener('pointerup',ev=>{if(focusId&&!picking&&downAt&&Math.hypot(ev.clientX-downAt.x,ev.clientY-downAt.y)<=8){focusId=null;renderSpots()}});
+
+/* ------------------------------------------------------------------ search wall */
+const wallEl=$('wall');let board=null;   // {q, only: entry id for one stall, one: card key being viewed}
+function openWall(only){if(selected)select(null);closeSheet();board={q:only?'':(board&&board.q)||query,only:only||null,one:null};wallEl.hidden=false;wallEl.replaceChildren();drawWall(true)}
+function closeWall(){if(!board)return;board=null;wallEl.hidden=true;wallEl.replaceChildren()}
+// one card per matching item; a stall whose name or description matches shows all its items
+// everyday words that say nothing about what is wanted
+const FILLER=new Set('je j i a an the un une des de du la le les l d for pour looking look cherche chercher need besoin want veux some quelque chose something of and et ou or with avec'.split(' '));
+function queryWords(q){const all=fold(q).split(/[^a-z0-9]+/).filter(Boolean),w=all.filter(x=>!FILLER.has(x));return w.length?w:all}
+// the categories a typed word stands for: "cadeaux" or "gifts" mean Cadeaux, "jam" means Nourriture
+const stems=w=>{const s=w.length>3?w.replace(/[sx]$/,''):w;return s}
+const catsFor=w=>{const s=stems(w);return CATS.filter(c=>(fold(c[0]+' '+c[1]).split(' ').concat(c[2].split(' '))).some(k=>k.length>1&&(k===s||k===w))).map(c=>c[0])};
+// all words found in the text: best. Otherwise a category the stall chose is enough.
+function match(words,text,tags){const f=fold(text),cats=new Set();let direct=0,byCat=0;
+  words.forEach(w=>{const c=catsFor(w).filter(x=>tags.includes(x));c.forEach(x=>cats.add(x));
+    if(f.includes(w)||f.includes(stems(w)))direct++;else if(c.length)byCat++});
+  if(direct<words.length&&!cats.size)return null;
+  return{score:words.length?direct*2+byCat:0,cats:[...cats]}}
+function wallCards(){
+  const words=queryWords(board.q),out=[];
+  allEntries().forEach(e=>{if(board.only&&e.id!==board.only)return;
+    const base=[e.name,e.text,e.table,t(e.type),...(e.tags||[]),...(e.tags||[]).map(tagL)].join(' ');
+    const add=(key,title,g)=>{const m=match(words,base+(g?' '+g.n:''),e.tags||[]);
+      if(m)out.push({key,e,title,score:m.score,cats:m.cats,pid:g&&g.p||'',img:g&&isImage(g.u)?g.u:'',url:g&&g.u||''})};
+    if(e.goods&&e.goods.length)e.goods.forEach((g,i)=>add(e.id+':'+i,g.n,g));else add(e.id,e.text)});
+  if(words.length&&!board.only)PROJECTS.forEach(p=>{const m=match(words,[p[lang].t,p[lang].d,p[lang].need||'',...p.tags.map(tagL)].join(' '),[]);
+    if(m)out.push({key:'p:'+p.id,p,title:p[lang].t,score:m.score,cats:[],img:'',pid:''})});
+  return out.sort((a,b)=>b.score-a.score)}   // best matches first; equal ones stay newest first
+function picture(c,cls){const text=()=>el('span',{class:'txt'},c.title.length>70?c.title.slice(0,68)+'…':c.title);
+  if(!c.img&&!c.pid)return cls?text():null;
+  return photoImg(c.pid,c.img,{class:cls||false,alt:c.title,loading:'lazy'},i=>cls?i.replaceWith(text()):i.remove())}
+function cardEl(c,k){return el('button',{class:'card',type:'button',style:`animation-delay:${Math.min(k,12)*35}ms`,onclick:()=>{
+    if(c.p){closeWall();select(c.p.id,true);return}board.one=c.key;drawWall()}},
+  picture(c,'pic'),el('span',{class:'cap'},c.p?el('b',{},t('project')):[el('b',{},c.e.name),c.img||c.pid?c.title:null,
+    el('small',{},t(c.e.type)+(c.e.table?' · '+t('table')+' '+c.e.table:''),fresh().some(r=>r.entry===c.e.id)?el('span',{class:'badge'},t('newTag')):null)]))}
+function drawWall(opening){
+  const x=el('button',{class:'x',type:'button','aria-label':'×',onclick:closeWall},'×');
+  if(board.one){const c=wallCards().find(c=>c.key===board.one);
+    if(c){const y=wallEl.scrollTop;wallEl.replaceChildren(el('div',{class:'one'},el('div',{class:'wbar'},el('button',{class:'tag btn',type:'button',style:'margin:0',onclick:()=>{board.one=null;wallEl.replaceChildren();drawWall()}},'← '+t('back')),el('span',{style:'flex:1'}),x),
+        picture(c),el('h2',{},c.img||c.pid||c.url?c.title:c.e.name),c.url&&!c.img?linkOut(c.url,t('photos')):null,entryRow(c.e,true)));wallEl.scrollTop=y;return}
+    board.one=null}
+  let box=wallEl.querySelector(':scope > .results'),note=wallEl.querySelector(':scope > .hint');
+  if(!box){const only=board.only&&allEntries().find(e=>e.id===board.only);
+    const find=el('input',{type:'text',id:'wSearch',placeholder:t('findAll'),'aria-label':t('search'),oninput:ev=>{board.q=query=ev.target.value;drawWall()}});find.value=board.q;
+    box=el('div',{class:'results'});note=el('p',{class:'hint'});
+    const seg=el('div',{class:'seg switch'},['wall','graph'].map(m=>el('button',{type:'button','data-mode':m,onclick:()=>{board.mode=m;drawWall()}},t(m==='wall'?'asWall':'asGraph'))));
+    wallEl.replaceChildren(el('div',{class:'wbar'},only?el('h2',{},only.name):find,only?null:seg,x),box,note);
+    if(!only&&opening&&matchMedia('(pointer:fine)').matches)find.focus()}
+  const cards=wallCards(),graph=board.mode==='graph'&&!board.only;let hidden=0;
+  wallEl.querySelectorAll('.switch button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mode===(board.mode||'wall'))));
+  if(graph&&cards.length){const g=graphView(cards);hidden=g.hidden;box.replaceChildren(g.node)}
+  else box.replaceChildren(el('div',{class:'cards'+(opening?' rise':'')},cards.map(cardEl)));
+  note.textContent=!cards.length?(board.q?t('none2'):t('empty')):hidden?'+'+hidden+t('more'):''}
+/* the graph: the search in the middle, the categories it matched, then people and their items */
+const GRAPH_MAX=24;
+function graphView(cards){
+  const shown=cards.slice(0,GRAPH_MAX),nodes=[],links=[],ids=new Map();
+  const node=(id,cls,label,r,go)=>{if(!ids.has(id)){ids.set(id,nodes.length);nodes.push({cls,label:label.length>22?label.slice(0,20)+'…':label,full:label,r,go})}return ids.get(id)};
+  const link=(a,b,len)=>{if(!links.some(l=>l.a===a&&l.b===b))links.push({a,b,len})};
+  const root=node('q','q',board.q.trim()||t('all'),13);
+  shown.forEach(c=>{const open=()=>{if(c.p){closeWall();select(c.p.id,true);return}board.one=c.key;drawWall()};
+    if(c.p){link(root,node(c.key,'item',c.title,7,open),90);return}
+    const person=node('e:'+c.e.id,'who',c.e.name,10,open);
+    if(c.cats.length)c.cats.forEach(k=>{const n=node('c:'+k,'cat',tagL(k),9,()=>{board.q=tagL(k);wallEl.replaceChildren();drawWall()});link(root,n,80);link(n,person,80)});
+    else link(root,person,110);
+    if(c.e.goods&&c.e.goods.length)link(person,node(c.key,'item',c.title,6,open),62);
+    else link(person,node(c.key,'item',c.title||t(c.e.type),6,open),62)});
+  layout(nodes,links,root);
+  const NS='http://www.w3.org/2000/svg',s=(tag,a)=>{const e=document.createElementNS(NS,tag);for(const k in a)e.setAttribute(k,a[k]);return e};
+  const xs=nodes.map(n=>n.x),ys=nodes.map(n=>n.y),x0=Math.min(...xs)-75,y0=Math.min(...ys)-30,w=Math.max(...xs)+75-x0,h=Math.max(...ys)+45-y0;
+  // never shrink below readable size: a large graph scrolls instead
+  const avail=Math.max(280,innerWidth-44),k=Math.max(.8,Math.min(1.5,avail/w));
+  const svg=s('svg',{class:'graph',viewBox:[x0,y0,w,h].join(' '),style:`width:${Math.round(w*k)}px;max-width:none;margin:0 auto`});
+  links.forEach(l=>{const a=nodes[l.a],b=nodes[l.b];svg.append(s('line',{x1:a.x,y1:a.y,x2:b.x,y2:b.y}))});
+  nodes.forEach(n=>{const g=s('g',{class:n.cls,transform:`translate(${n.x},${n.y})`});const c=s('circle',{r:n.r}),tx=s('text',{y:n.r+14});tx.textContent=n.label;g.append(c,tx);
+    if(n.go){g.setAttribute('tabindex','0');g.setAttribute('role','button');g.setAttribute('aria-label',n.full);g.addEventListener('click',n.go);g.addEventListener('keydown',ev=>{if(ev.key==='Enter')n.go()})}svg.append(g)});
+  const scroll=el('div',{class:'gscroll'});scroll.append(svg);
+  requestAnimationFrame(()=>{scroll.scrollLeft=(scroll.scrollWidth-scroll.clientWidth)/2});
+  return{node:scroll,hidden:cards.length-shown.length}}
+// settle the dots: linked ones pull together, all push apart; same input gives the same picture
+function layout(nodes,links,root){
+  nodes.forEach((n,i)=>{const a=i*2.399963,r=26*Math.sqrt(i);n.x=Math.cos(a)*r;n.y=Math.sin(a)*r*1.3});
+  for(let it=0;it<320;it++){const step=1-it/340;
+    nodes.forEach(n=>{n.dx=-n.x*.012;n.dy=-n.y*.006});
+    for(let i=0;i<nodes.length;i++)for(let j=i+1;j<nodes.length;j++){const a=nodes[i],b=nodes[j],x=a.x-b.x,y=(a.y-b.y)*1.5,d2=Math.max(60,x*x+y*y),f=2600/d2;
+      a.dx+=x*f/Math.sqrt(d2)*4;a.dy+=y*f/Math.sqrt(d2)*3;b.dx-=x*f/Math.sqrt(d2)*4;b.dy-=y*f/Math.sqrt(d2)*3}
+    links.forEach(l=>{const a=nodes[l.a],b=nodes[l.b],x=b.x-a.x,y=b.y-a.y,d=Math.hypot(x,y)||1,f=(d-l.len)*.06;a.dx+=x/d*f;a.dy+=y/d*f;b.dx-=x/d*f;b.dy-=y/d*f});
+    nodes.forEach((n,i)=>{if(i===root){n.x=0;n.y=0;return}n.x+=Math.max(-12,Math.min(12,n.dx))*step;n.y+=Math.max(-12,Math.min(12,n.dy))*step})}
+  nodes.forEach(n=>{n.x=Math.round(n.x);n.y=Math.round(n.y)})}
+addEventListener('keydown',ev=>{if(ev.key==='Escape')closeWall()});
 $('pickX').onclick=endPick;
 
 /* ------------------------------------------------------------------ chrome */
 function applyLang(){
   document.documentElement.lang=lang;$('sub').textContent=t('sub');$('bTour').textContent=touring?t('stop'):t('tour');$('bList').textContent=t('list');$('bAdd').textContent='+ '+t('add');
-  $('exL').textContent=t('explode');$('lFr').setAttribute('aria-pressed',String(lang==='fr'));$('lEn').setAttribute('aria-pressed',String(lang==='en'));
-  $('bEdit').textContent=editMode?t('done'):t('move');updateMe();refresh()}
+  $('floors').setAttribute('aria-label',t('floors'));document.querySelectorAll('#floors button').forEach(b=>b.textContent=t('floorN')[b.dataset.floor]);paintFloors();$('lFr').setAttribute('aria-pressed',String(lang==='fr'));$('lEn').setAttribute('aria-pressed',String(lang==='en'));
+  $('bEdit').textContent=editMode?t('done'):t('move');$('bFind').textContent='⌕ '+t('search');if(board)wallEl.replaceChildren();updateMe();refresh()}
+$('bFind').onclick=()=>{if(touring)stopTour();openWall()};
+$('bNews').onclick=()=>{if(touring)stopTour();if(selected)select(null);openSheet({k:'news',ids:fresh().map(r=>r.entry)})};
 $('lFr').onclick=()=>{lang='fr';store.set('lsm_lang','fr');applyLang()};
 $('lEn').onclick=()=>{lang='en';store.set('lsm_lang','en');applyLang()};
 $('bTour').onclick=runTour;
-$('dock').addEventListener('click',()=>{if(picking){picking=false;document.body.classList.remove('picking');$('pick').hidden=true}},true);
+$('dock').addEventListener('click',()=>{closeWall();if(picking){picking=false;document.body.classList.remove('picking');$('pick').hidden=true}},true);
 $('bList').onclick=()=>{if(touring)stopTour();selected&&select(null);openSheet({k:'list'})};
 $('bAdd').onclick=()=>{if(touring)stopTour();openAdd(draft.type)};
 $('bEdit').onclick=()=>{editMode=!editMode;applyLang()};
-$('ex').addEventListener('input',e=>{stopOpening();setExplode(+e.target.value)});
+$('floors').addEventListener('click',ev=>{const b=ev.target.closest('button');if(!b)return;if(touring)stopTour();focusId=null;renderSpots();setFloor(b.dataset.floor,.8,true)});
 
 /* ------------------------------------------------------------------ boot */
 function resize(){if(!renderer)return;renderer.setSize(innerWidth,innerHeight);camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix()}
 addEventListener('resize',resize);resize();
 function loop(now){requestAnimationFrame(loop);if(!renderer)return;stepAnim(now);controls.update();renderer.render(scene,camera);placePins();placeSpots()}
 renderPins();applyLang();
-if(renderer){$('ex').value=0;const far=Math.max(1,1.25*innerHeight/innerWidth);controls.target.set(557*S,5,262*S);camera.position.set(557*S+52*far,22*far,262*S+20*far);
-  autoOpen=setTimeout(()=>{openTo(1,2.2);if(!touring)flyTo(new THREE.Vector3(...homePos()),new THREE.Vector3(CX,6,CZ),2.2)},4000)}
+if(renderer){intro=true;const far=Math.max(1,1.25*innerHeight/innerWidth);controls.target.set(557*S,5,262*S);camera.position.set(557*S+52*far,22*far,262*S+20*far);
+  autoOpen=setTimeout(()=>{if(touring)return;setFloor('g',2.2);const v=floorView('g');flyTo(v.p,v.t,2.2)},4000)}
 if(renderer)requestAnimationFrame(loop);
 /* ------------------------------------------------------------------ shared list (Google Sheet through Apps Script) */
 // A visitor is a random private token kept in this browser; the sheet only stores a hash of it.
 const hashParam=k=>{const m=location.hash.match(new RegExp('(?:^#|&)'+k+'=([A-Za-z0-9]+)'));return m?m[1]:''};
 const newToken=()=>Array.from(crypto.getRandomValues(new Uint8Array(20)),b=>b.toString(16).padStart(2,'0')).join('');
-let token=hashParam('me')||store.get('lsm_token','')||newToken();
+const given=hashParam('me');
+// a new browser, or one switched by a private link, takes name and contact from that visitor's posts
+let adopt=given?given!==store.get('lsm_token',''):!store.get('lsm_me',null);
+let token=given||store.get('lsm_token','')||newToken();
+addEventListener('hashchange',()=>{if(hashParam('me'))location.reload()});
 store.set('lsm_token',token);
 let adminKey=hashParam('admin')||store.get('lsm_admin','');
 if(adminKey){store.set('lsm_admin',adminKey);canEdit=true}
@@ -777,7 +1093,9 @@ async function flush(){
   if(flushing||!API)return;flushing=true;
   try{while(outbox.length){
     try{await api(outbox[0])}
-    catch(e){if(['bad_request','bad_token','full','too_many','forbidden'].includes(e.message)){toast(t('refused'));}else{toast(t('later'));break}}
+    catch(e){if(['bad_request','bad_token','full','too_many','forbidden','fetch_failed'].includes(e.message)){
+      // a pasted link that is not a picture is normal unless it looks like one
+      if(e.message!=='fetch_failed')toast(t('refused'));else if(isImage(outbox[0].photo.url))toast(t('noFetch'));}else{toast(t('later'));break}}
     outbox.shift();store.set('lsm_outbox',outbox)}}
   finally{flushing=false}}
 function send(body){outbox.push(body);store.set('lsm_outbox',outbox);flush().then(pull)}
@@ -785,13 +1103,19 @@ async function pull(){
   if(!API||outbox.length)return;
   let j;try{const r=await fetch(API,{cache:'no-store'});j=await r.json();if(!j.ok)return}catch(e){return}
   if(outbox.length)return;
-  const sig=JSON.stringify([j.entries,j.pins]);if(sig===lastData)return;lastData=sig;
+  const sig=JSON.stringify([j.entries,j.pins,j.replies,j.photos]);if(sig===lastData)return;lastData=sig;
+  // an older script sends no replies: the reply buttons stay hidden until it is updated
+  canReply=Array.isArray(j.replies);replies=j.replies||[];canPhoto=!!j.photos;
   remote={};myIds.clear();
   j.entries.forEach(r=>{remote[r.id]={name:r.name,kind:r.kind,contact:r.contact,items:[r]};if(r.who===uid)myIds.add(r.id)});
   const moved=new Map(j.pins.map(p=>[p.id,p]));
   PROJECTS.forEach(p=>{if(drag&&drag.id===p.id)return;const v=moved.get(p.id)||p;pos[p.id]={x:v.x,y:v.y,l:v.l}});
-  renderPins();renderSpots();
-  if(view&&view.k!=='add'&&(document.activeElement||{}).id!=='fSearch')renderSheet()}   // never redraw while someone is typing
+  if(adopt){const last=j.entries.filter(r=>r.who===uid).sort((a,b)=>b.ts-a.ts)[0];
+    if(last){mine={...mine,name:last.name,kind:last.kind,contact:last.contact};delete mine.faceData;persistMine();updateMe()}adopt=false}
+  renderPins();renderSpots();renderNews();
+  const a=document.activeElement||{},typing=a.tagName==='INPUT'||a.tagName==='TEXTAREA';
+  if(typing||(view&&(view.k==='add'||view.k==='me')))return;   // never redraw while someone is typing
+  rerender()}
 function persistMine(){store.set('lsm_me',{...mine,items:undefined})}
 function addItem(it){persistMine();
   if(!API){local.items.push(it);store.set('lsm_local',local);return}
@@ -805,11 +1129,19 @@ function delItem(id){
   if(!API){local.items=local.items.filter(i=>i.id!==id);store.set('lsm_local',local)}
   else{delete remote[id];myIds.delete(id);lastData='';send({action:'del',token,id})}
   refresh()}
+function addReply(r){replies.push({...r,who:uid,name:mine.name,ts:Date.now()});lastData='';
+  send({action:'reply',token,name:mine.name,reply:r})}
+function delReply(id){replies=replies.filter(r=>r.id!==id);lastData='';send({action:'unreply',token,id});rerender()}
+const myReply=r=>!!uid&&r.who===uid;
+function addPhoto(id,data){send({action:'photo',token,photo:{id,data}})}
+function importPhoto(id,url){send({action:'photo',token,photo:{id,url}})}
+async function loadPhoto(id){const r=await fetch(API+'?photo='+encodeURIComponent(id));const j=await r.json();return j.ok?j.data:null}
 function savePin(id){if(!API||!adminKey)return;const p=pos[id];send({action:'pin',admin:adminKey,id,x:p.x,y:p.y,level:p.l})}
 function resetPin(id){const p=pById(id);pos[id]={x:p.x,y:p.y,l:p.l};if(API&&adminKey)send({action:'pin',admin:adminKey,id,reset:true});renderSheet()}
 function copyLink(ev){const url=location.origin+location.pathname+'#me='+token,b=ev.currentTarget;
   navigator.clipboard.writeText(url).then(()=>toast(t('copied')),()=>{b.replaceWith(el('input',{type:'text',readonly:true,value:url}))})}
 async function connect(){
+  canReply=canPhoto=!API;
   // same hash as the script computes, so we can tell which rows are ours
   try{const d=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(token));
     uid=Array.from(new Uint8Array(d),b=>b.toString(16).padStart(2,'0')).join('').slice(0,16)}catch(e){}
